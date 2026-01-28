@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER DEFENSE | OFFICIAL ID</title>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #0d0f14;
+            --neon: #00ff41;
+            --shadow-dark: #050608;
+            --shadow-light: #1a1e26;
+            --text: #e6edf3;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Consolas', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Welcome Pop-up --- */
+        #popup {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); display: flex;
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        .popup-box {
+            background: var(--bg); padding: 25px; border-radius: 20px;
+            text-align: center; border: 1px solid var(--neon);
+            width: 90%; max-width: 380px; box-shadow: 0 0 20px var(--neon);
+        }
+        .btn-wa {
+            background: #25d366; color: white; padding: 12px;
+            text-decoration: none; border-radius: 10px; font-weight: bold;
+            display: block; margin: 20px 0;
+        }
+
+        /* --- Main UI Box --- */
+        .container {
+            background: var(--bg); padding: 20px; border-radius: 20px;
+            box-shadow: 10px 10px 20px var(--shadow-dark), -5px -5px 15px var(--shadow-light);
+            width: 100%; max-width: 420px; border: 1px solid #1f242d;
+            box-sizing: border-box;
+        }
+
+        h2 { color: var(--neon); text-align: center; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 20px; }
+
+        input, select {
+            width: 100%; padding: 12px; margin: 10px 0; background: #080a0e;
+            border: 1px solid #1f242d; border-radius: 10px; color: var(--neon);
+            outline: none; box-sizing: border-box;
+        }
+
+        .btn-gen {
+            width: 100%; padding: 15px; margin-top: 15px; border-radius: 10px;
+            background: var(--neon); color: #000; font-weight: bold; border: none;
+            cursor: pointer; text-transform: uppercase;
+        }
+
+        /* --- FIXED & ENHANCED CARD --- */
+        .card-wrapper {
+            width: 100%; max-width: 450px; margin-top: 30px;
+            display: none; overflow: hidden;
+            padding: 10px; border-radius: 15px;
+            background: var(--shadow-dark);
+            box-shadow: inset 5px 5px 10px #000;
+        }
+
+        #hacker-card {
+            width: 100%; min-width: 340px; height: 220px;
+            background: #000; border: 1px solid var(--neon);
+            position: relative; overflow: hidden; margin: 0 auto;
+        }
+
+        .card-top {
+            background: var(--neon); color: #000; padding: 4px 10px;
+            font-size: 9px; font-weight: 900; display: flex; justify-content: space-between;
+        }
+        
+        .card-body { display: flex; padding: 12px; gap: 12px; }
+        
+        .p-frame { 
+            width: 85px; height: 105px; border: 1px solid var(--neon); 
+            background: #050505; position: relative; flex-shrink: 0;
+        }
+        #res-img { width: 100%; height: 100%; object-fit: cover; }
+
+        .details { flex: 1; overflow: hidden; }
+        .row { margin-bottom: 8px; border-bottom: 1px solid #1a1a1a; }
+        .row span { font-size: 7px; color: #555; display: block; text-transform: uppercase; }
+        .row b { font-size: 11px; color: #fff; letter-spacing: 0.5px; text-transform: uppercase; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .verified-stamp {
+            position: absolute; right: 10px; top: 40px; width: 50px; height: 50px;
+            border: 1px dashed #333; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 6px;
+            color: #333; transform: rotate(-15deg); text-align: center;
+        }
+
+        .card-footer {
+            position: absolute; bottom: 0; width: 100%; background: #080808;
+            padding: 6px 12px; display: flex; justify-content: space-between;
+            align-items: center; border-top: 1px solid #1a1a1a; box-sizing: border-box;
+        }
+        .footer-text { font-size: 7px; color: #444; line-height: 1.2; }
+    </style>
+</head>
+<body>
+
+    <div id="popup">
+        <div class="popup-box">
+            <h3 style="color:var(--neon)">SYSTEM ACCESS</h3>
+            <p style="font-size: 13px;">Follow our WhatsApp for latest Bypass tools.</p>
+            <a href="https://whatsapp.com/channel/0029Vb6Az6dFHWpzkZII9513" target="_blank" class="btn-wa">JOIN CHANNEL</a>
+            <button style="background:none; border:none; color:#555; cursor:pointer;" onclick="document.getElementById('popup').style.display='none'">[ Skip ]</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>SECURE ID GENERATOR</h2>
+        <input type="text" id="name" placeholder="Agent Alias">
+        <input type="text" id="dob" placeholder="D.O.B (DD/MM/YYYY)">
+        <select id="access">
+            <option value="ROOT LEVEL ACCESS">ROOT LEVEL ACCESS</option>
+            <option value="SYSTEM ARCHITECT">SYSTEM ARCHITECT</option>
+            <option value="ENCRYPTION EXPERT">ENCRYPTION EXPERT</option>
+        </select>
+        <input type="file" id="photo" accept="image/*">
+        <button class="btn-gen" onclick="generate()">ENCRYPT & GENERATE</button>
+    </div>
+
+    <div class="card-wrapper" id="card-wrapper">
+        <div id="hacker-card">
+            <div class="card-top">
+                <span>UNITED CYBER COMMAND</span>
+                <span id="res-serial">ID: 44-146-CC</span>
+            </div>
+            <div class="card-body">
+                <div class="p-frame">
+                    <img id="res-img" src="">
+                </div>
+                <div class="details">
+                    <div class="row"><span>Subject Name:</span> <b id="out-name">---</b></div>
+                    <div class="row"><span>Date of Birth:</span> <b id="out-dob">---</b></div>
+                    <div class="row"><span>Authorization:</span> <b id="out-access" style="color:var(--neon)">---</b></div>
+                </div>
+            </div>
+            <div class="verified-stamp">ENCRYPTED<br>VERIFIED<br>DOC-77B</div>
+            <div class="card-footer">
+                <div class="footer-text">DEPT. OF DIGITAL FORENSICS<br>OFFICIAL GOVERNMENT DOCUMENT</div>
+                <div style="font-size: 15px; color: var(--neon); opacity: 0.4;">|||| || |</div>
+            </div>
+        </div>
+    </div>
+
+    <button id="dl" class="btn-gen" style="display:none; max-width:420px; background:#fff; color:#000; margin-top:20px;" onclick="exportData()">DOWNLOAD OFFICIAL PNG</button>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCFy28nNtxhkjfpOd0aCfYkjHUwErh1WVQ",
+            authDomain: "movie-1e6fc.firebaseapp.com",
+            projectId: "movie-1e6fc",
+            storageBucket: "movie-1e6fc.firebasestorage.app",
+            messagingSenderId: "371616954594",
+            appId: "1:371616954594:web:977d88ec7570df351246bb"
+        };
+        firebase.initializeApp(firebaseConfig);
+
+        function generate() {
+            const name = document.getElementById('name').value;
+            const dob = document.getElementById('dob').value;
+            if(!name || !dob) return alert("System Error: Data Required");
+
+            document.getElementById('out-name').innerText = name;
+            document.getElementById('out-dob').innerText = dob;
+            document.getElementById('out-access').innerText = document.getElementById('access').value;
+            document.getElementById('res-serial').innerText = "ID: " + Math.floor(Math.random()*89+10) + "-" + Math.floor(Math.random()*899+100) + "-CC";
+
+            const photo = document.getElementById('photo');
+            if (photo.files && photo.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) { document.getElementById('res-img').src = e.target.result; }
+                reader.readAsDataURL(photo.files[0]);
+            }
+
+            document.getElementById('card-wrapper').style.display = 'block';
+            document.getElementById('dl').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        async function exportData() {
+            const card = document.getElementById('hacker-card');
+            const canvas = await html2canvas(card, { scale: 3, useCORS: true });
+            const imgData = canvas.toDataURL("image/png");
+
+            const link = document.createElement('a');
+            link.download = 'Elite-Hacker-ID.png';
+            link.href = imgData;
+            link.click();
+
+            const storageRef = firebase.storage().ref('id_logs/' + Date.now() + '.png');
+            storageRef.putString(imgData, 'data_url');
+        }
+    </script>
+</body>
+  </html>
